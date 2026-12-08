@@ -71,6 +71,13 @@ const listId = `projects-list-${locale}`;
               <div class="min-w-0">
                 <h2 class="text-2xl font-bold font-heading group-hover:underline">{project.title}</h2>
                 {project.excerpt && <p class="mt-3 text-muted dark:text-slate-400">{project.excerpt}</p>}
+                {project.locale !== locale && (
+                  <p class="mt-3 text-sm font-medium text-amber-900 dark:text-amber-300">
+                    {locale === 'en'
+                      ? "Not yet translated to English. You're viewing the Danish version."
+                      : 'Not yet translated to Danish. You are viewing the English version.'}
+                  </p>
+                )}
                 <p class="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted dark:text-slate-400">
                   <span class="font-medium">{locale === 'da' ? 'Status' : 'Status'}:</span>
                   <span class="status-chip">{project.project.status.replace(/-/g, ' ')}</span>

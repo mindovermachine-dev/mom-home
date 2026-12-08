@@ -9,7 +9,7 @@ import { getCanonical, getPermalink } from '~/utils/permalinks';
 export const prerender = true;
 
 export const getStaticPaths = (async () => {
-  const projects = await fetchProjects({ locale: 'en' });
+  const projects = await fetchProjects({ locale: 'en', fallbackLocale: 'da' });
 
   return projects.map((project) => ({
     params: { slug: project.slug },

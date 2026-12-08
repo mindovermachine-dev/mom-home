@@ -10,7 +10,7 @@ import type { MetaData } from '~/types';
 
 export interface Props {
   metadata?: MetaData;
-  localeFallback?: 'da' | 'en';
+  localeFallback?: 'da' | 'en' | null;
   showLanguageToggle?: boolean;
   languageToggleHref?: string;
   languageToggleText?: string;
@@ -21,7 +21,8 @@ const originPath = Astro.originPathname;
 const isDanishRoot = originPath === '/da' || originPath === '/da/';
 const isDanishFallbackRewrite =
   originPath.startsWith('/da/') && !Astro.url.pathname.startsWith('/da/') && !isDanishRoot;
-const fallbackLocale = localeFallback ?? (isDanishFallbackRewrite ? 'da' : undefined);
+const fallbackLocale =
+  localeFallback === null ? undefined : (localeFallback ?? (isDanishFallbackRewrite ? 'da' : undefined));
 const showFallbackInitially = fallbackLocale === 'da' || fallbackLocale === 'en';
 const fallbackText =
   fallbackLocale === 'en'
