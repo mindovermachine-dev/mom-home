@@ -51,9 +51,9 @@ At build time, profile and post content are loaded from Astro content collection
 Defined by `profileCollection` schema:
 
 - `name` (required)
-- `bio` (optional)
-- `image` (optional, string path to image)
-- `github` (optional)
+- `bio` (required)
+- `image` (required, string path to image)
+- `github` (required)
 - `linkedin` (optional)
 - `website` (optional)
 
@@ -124,17 +124,17 @@ Rendering details:
 
 Pick a stable, URL-safe ID. This is the filename and the reference key used from posts.
 
-Example ID: `jane-doe`
+Example ID: `janedoe` (the GitHub handle).
 
 ## 2) Add profile file
 
-Create `astro/src/data/profile/jane-doe.mdx`:
+Create `astro/src/data/profile/janedoe.mdx`:
 
 ```mdx
 ---
 name: Jane Doe
 bio: Platform engineer and contributor.
-image: ~/assets/images/profiles/jane-doe.png
+image: ~/assets/images/profiles/janedoe.png
 github: janedoe
 linkedin: https://linkedin.com/in/jane-doe
 website: https://example.com
@@ -145,15 +145,15 @@ Optional body content for the profile page.
 
 Notes:
 
-- `name` is required.
-- Other fields are optional.
+- `name`, `bio`, `image` and `github` are required.
+- `linkedin` and `website` are optional.
 - Body content under frontmatter is rendered on profile pages.
 
-## 3) Add portrait image (optional but recommended)
+## 3) Add a portrait image
 
 Add image file:
 
-- `astro/src/assets/images/profiles/jane-doe.png`
+- `astro/src/assets/images/profiles/janedoe.png`
 
 Then point `image` in profile frontmatter to that path.
 
@@ -162,11 +162,11 @@ Then point `image` in profile frontmatter to that path.
 Use the profile ID in post frontmatter:
 
 ```yaml
-author: jane-doe
-coauthor: another-id
+author: janedoe
+coauthor: buep
 reviewers:
-  - lindanz
-  - mom-polu
+  - blikest
+  - raithandac
 ```
 
 ## 5) Verify output
@@ -174,8 +174,8 @@ reviewers:
 - Post header shows Author / Coauthor / Reviewers attribution.
 - Names link to profile pages when profile IDs resolve.
 - Profile page appears at:
-  - `/profile/jane-doe`
-  - `/da/profile/jane-doe`
+  - `/profile/janedoe/`
+  - `/da/profile/janedoe/`
 - Profile page blog list includes posts where the profile is author/coauthor/reviewer.
 
 ## Author, coauthor, and reviewers behavior
@@ -201,18 +201,8 @@ Role labels on profile pages:
 
 - `astro/src/data/profile/lakruzz.mdx`
 - `astro/src/data/profile/buep.mdx`
-- `astro/src/data/profile/lindanz.mdx`
-- `astro/src/data/profile/mom-polu.mdx`
 
-### Post using all role types
-
-`astro/src/data/post/say-ai-again-i-dare-you.mdx`:
-
-- `author: lakruzz`
-- `coauthor: buep`
-- `reviewers: [lindanz, mom-polu]`
-
-### Post using only author
+### Post using an author
 
 `astro/src/data/post/devops-evolution.md`:
 
@@ -231,3 +221,15 @@ Role labels on profile pages:
 - Add/update portrait in `astro/src/assets/images/profiles` and set `image` path.
 - Use exact profile IDs in post frontmatter.
 - Validate with project checks before merging.
+
+## Implementation files
+
+- Schema and content: `astro/src/content.config.ts`, `astro/src/data/profile/`.
+- Loading and relations: `astro/src/utils/profiles.ts`, `astro/src/utils/blog.ts`,
+  `astro/src/utils/projects.ts` and `astro/src/types.d.ts`.
+- Attribution: `astro/src/components/profiles/ProfileAttribution.astro` and
+  `astro/src/components/blog/SinglePost.astro`.
+- Routes: `astro/src/pages/profile/[handle]/index.astro` and
+  `astro/src/pages/da/profile/[handle]/index.astro`.
+- Form and agent workflow: `.github/ISSUE_TEMPLATE/profile.yml` and
+  `.github/skills/profile-entry/SKILL.md`.

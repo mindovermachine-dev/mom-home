@@ -23,6 +23,9 @@ Draft inclusion is controlled in content-loading utilities:
 - `astro/src/utils/utils.ts`
 - `astro/src/utils/blog.ts`
 - `astro/src/utils/events.ts`
+- `astro/src/utils/projects.ts`
+- `astro/src/utils/services.ts`
+- `astro/src/utils/courses.ts`
 
 Logic summary:
 
@@ -53,5 +56,14 @@ Or via env var:
 
 ## Notes
 
-- This affects both post and event collections in the current implementation.
+- This affects posts, events, projects, services and courses. Profiles do not have a draft field.
+- Events are also included when `apps.events.showDrafts` is enabled in `astro/src/config.yaml`.
 - Existing frontmatter remains the source of truth (`draft: true` stays in content).
+
+## Implementation files
+
+- Draft flag: `astro/src/utils/utils.ts`.
+- Loaders: `astro/src/utils/blog.ts`, `events.ts`, `projects.ts`, `services.ts`
+  and `courses.ts` under `astro/src/utils/`.
+- Commands: root `package.json` and `astro/package.json`; event configuration:
+  `astro/src/config.yaml`.

@@ -3,6 +3,9 @@ title: "MomImage Reference Manual"
 description: "Reference manual for the MomImage content image component."
 ---
 
+Use this component in an `.mdx` content entry. Import it after the entry's
+frontmatter, then use the examples below.
+
 ## Purpose
 
 `MomImage` is a project-level content image component that wraps the lower-level `Image` component in this codebase and provides:

@@ -12,13 +12,11 @@
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {},
     "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers-extra/features/npm-packages:1": {
-      "packages": [
-        "cspell",
-        "markdownlint-cli2",
-        "prettier",
-        "@cspell/dict-da-dk"
-      ]
+    "ghcr.io/devcontainers/features/python": {
+      "version": "3.14"
+    },
+    "ghcr.io/devcontainers/features/node:2.1.2": {
+      "version": "24"
     }
   },
   "customizations": {
@@ -48,6 +46,9 @@
     "source=${localEnv:HOME},target=/localhome,type=bind,consistency=cached"
   ],
   "remoteEnv": {
-    "GH_TOKEN": "${localEnv:GH_TOKEN}"
+    "GH_TOKEN": "${localEnv:GH_TOKEN}",
+    "GPG_PRIVATE_KEY": "${localEnv:GPG_PRIVATE_KEY}",
+    "GPG_KEY_ID": "${localEnv:GPG_KEY_ID}",
+    "GPG_PASSPHRASE": "${localEnv:GPG_PASSPHRASE}"
   }
 }

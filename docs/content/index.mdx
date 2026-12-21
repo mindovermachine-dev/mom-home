@@ -1,8 +1,23 @@
 ---
-title: mom-home developer docs
-description: Reference documentation for the mom-home website content model and components.
+title: mom-home contributor docs
+description: Author content and maintain the custom features of the mom-home website.
 ---
 
-The website source for [www.mindovermachine.dk](https://www.mindovermachine.dk)
+These guides are for content contributors first and site maintainers second.
+Use **Content model** in the sidebar to choose a writing, event, profile,
+project, service or course. Each reference includes example content and the
+implementation files behind it.
 
-The instructions here are meant to help developers and contributors understand the content model and components used in the mom-home website. This documentation provides an overview of the structure, components, and best practices for contributing to the project.
+Use **Components** for images, fact boxes and forms; **Widgets** for page
+composition; **Extensions** for localization, redirects and static generation;
+and **GitHub and skills** for issue forms and contributor automation. Build and
+review guides cover previews and checks.
+
+Each guide points to its implementation files in the website source. The
+website is [www.mindovermachine.dk](https://www.mindovermachine.dk).
+
+## Implementation files
+
+- Website content, components and routes: `astro/src/`.
+- Documentation content and navigation: `docs/content/` and `docs/site.config.mjs`.
+- Documentation commands: root `package.json`.

@@ -4,6 +4,9 @@ description: "Frontmatter reference for project content entries."
 ---
 
 Project content lives in `astro/src/data/project/*.md` and `*.mdx` and is validated by the `project` collection in `astro/src/content.config.ts`.
+The filename becomes the slug. Add a same-slug Danish translation under
+`astro/src/data/project/da/`; each directory prefers its own language and
+falls back to the other.
 
 ## Minimal valid example
 
@@ -14,6 +17,8 @@ title: Project title
 project:
   status: mature
 ---
+
+Describe the project, its purpose and current work here.
 ```
 
 ## Full frontmatter contract
@@ -66,7 +71,7 @@ project:
 
 ## Sorting and visibility
 
-- Draft projects are excluded from `/projects/`, `/projects/<slug>/`, and profile reverse relations.
+- In the default build, draft projects are excluded from `/projects/`, `/projects/<slug>/`, and profile reverse relations. Draft mode includes them.
 - Non-draft projects are ordered by:
   1. `project.order` ascending
   2. `publishDate` descending
@@ -83,3 +88,16 @@ project:
 ## Issue form mapping
 
 The issue form at `.github/ISSUE_TEMPLATE/project.yml` is the input interface for generating or updating project content files. The committed content file remains the source of truth.
+
+## Implementation files
+
+- Schema: `astro/src/content.config.ts`; validation: `astro/src/utils/project-validation.ts`.
+- Loading and ordering: `astro/src/utils/projects.ts`.
+- Directory and detail: `astro/src/components/content/ProjectDirectoryPage.astro`,
+  `astro/src/components/content/ProjectDetailPage.astro` and the routes in
+  `astro/src/pages/projects/` and `astro/src/pages/da/projects/`.
+- Filter: `astro/src/components/filters/StatusTagFilter.astro`,
+  `astro/src/utils/project-filters.ts` and `astro/src/utils/query-state.ts`.
+- Profile relations: `astro/src/utils/profiles.ts`.
+- Issue form and agent instructions: `.github/ISSUE_TEMPLATE/project.yml` and
+  `.github/skills/project-entry/SKILL.md`.

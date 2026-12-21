@@ -22,15 +22,27 @@ export default {
       href: "https://github.com/mindovermachine-dev",
     },
   ],
-  // One group per folder under docs/content; order pages with `sidebar.order` frontmatter.
+  // Keep documentation sections one folder deep for the sidebar.
   sidebar: [
     {
       label: "Content model",
-      items: [{ autogenerate: { directory: "model" } }],
+      items: [{ autogenerate: { directory: "content-model" } }],
     },
     {
       label: "Components",
       items: [{ autogenerate: { directory: "components" } }],
+    },
+    {
+      label: "Widgets",
+      items: [{ autogenerate: { directory: "widgets" } }],
+    },
+    {
+      label: "Extensions",
+      items: [{ autogenerate: { directory: "extensions" } }],
+    },
+    {
+      label: "GitHub and skills",
+      items: [{ autogenerate: { directory: "github" } }],
     },
     { label: "Build", items: [{ autogenerate: { directory: "build" } }] },
     { label: "Review", items: [{ autogenerate: { directory: "review" } }] },

@@ -46,6 +46,38 @@ inventory:
       git config --local --get include.path | grep -e ../.gitconfig >/dev/null 2>&1 || \
       git config --local --add include.path ../.gitconfig
 
+  - id: "install-markdownlint"
+    name: "Install markdownlint-cli2"
+    command: |
+      command -v markdownlint-cli2
+      if [ $? -ne 0 ]; then
+        npm install -g markdownlint-cli2
+      fi
+
+  - id: "install-prettier"
+    name: "Install prettier"
+    command: |
+      command -v prettier
+      if [ $? -ne 0 ]; then
+        npm install -g prettier
+      fi
+
+  - id: "install-remote-astro-theme"
+    name: "Install remote-astro-theme"
+    command: |
+      command -v remote-astro-theme
+      if [ $? -ne 0 ]; then
+        npm install -g @mindovermachine-dev/remote-astro-theme
+      fi
+
+  - id: "install-cspell"
+    name: "Install cspell"
+    command: |
+      command -v cspell
+      if [ $? -ne 0 ]; then
+        npm install -g cspell @cspell/dict-da-dk
+      fi
+
   - id: astro-install
     name: "Install Astro dependencies"
     command: |
@@ -63,11 +95,6 @@ inventory:
   - id: "check-astro"
     name: "Run Astro checks"
     command: "npm run check:astro"
-
-  - id: "install-lint-tools"
-    name: "Install linting and checker tools"
-    command: |
-      npm install -g cspell markdownlint-cli2 @cspell/dict-da-dk prettier
 
   - id: "install-browser"
     name: "Install Chromium"
@@ -105,6 +132,10 @@ waves:
       - "repo-gitconfig"
       - "astro-install"
       - "repo-install"
+      - "install-markdownlint"
+      - "install-prettier"
+      - "install-remote-astro-theme"
+      - "install-cspell"
 
   # Nix image bakes tools and gh extensions in; only per-workspace setup remains.
   - id: "post-create-nix"
@@ -127,7 +158,9 @@ waves:
       - "astro-install"
       - "repo-install"
       - "repo-gitconfig"
-      - "install-lint-tools"
+      - "install-markdownlint"
+      - "install-prettier"
+      - "install-cspell"
 
   - id: "build"
     name: "Build site"

@@ -56,3 +56,9 @@ Review findings and repairs should stay within the agreed scope. Correct spellin
 ## Report
 
 Lead with actionable findings, ordered by severity and grounded in file and line references. Explain the consequence and the conditions needed to reproduce it. Then note assumptions, checks run, failed or unavailable checks, and any remaining risk. If there are no findings, say so explicitly and mention relevant verification gaps. Separate unrelated observations from the scoped findings.
+
+## Implementation files
+
+- Repository review instructions: `.github/copilot-instructions.md`.
+- Quality gates: `.insitu.yml` and `.githooks/`.
+- Documentation build and navigation: `package.json` and `docs/site.config.mjs`.

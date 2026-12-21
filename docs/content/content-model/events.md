@@ -9,7 +9,7 @@ This document defines the event content frontmatter contract for files in:
 
 - `astro/src/data/event/*.mdx`
 
-The Danish version is optional. If you create it the it must have the same slug and extension and it shall sit in the `da`folder:
+The Danish version is optional. To provide a translation, use the same slug in the `da` folder:
 
 - `astro/src/data/event/da/*.mdx`
 
@@ -163,6 +163,7 @@ Object form:
 Fields:
 
 - `signupurl: string` (required when `signup` is present)
+- `embeddedTallyURL?: string` (a valid URL accepted by the schema; it is not currently rendered by the event page)
 - `caption?: string`
 - `icon?: string`
 - `repeat?: boolean`
@@ -221,3 +222,14 @@ cd astro && npm run build
 ## Luma
 
 Create the event on Luma, add it to the MoM calendar and invite editorial@mindovermachine.dk to be the host
+
+## Implementation files
+
+- Schema and validation: `astro/src/content.config.ts`.
+- Loading, ordering, date and duration parsing: `astro/src/utils/events.ts`.
+- Listings and detail routes: `astro/src/pages/events.astro`,
+  `astro/src/pages/events/[slug]/index.astro` and their counterparts under
+  `astro/src/pages/da/`.
+- Detail rendering: `astro/src/components/content/EventDetailPage.astro`.
+- Client-side refresh: `astro/src/components/EventClientFilter.astro`.
+- Configuration of draft visibility: `astro/src/config.yaml`.
